@@ -8,6 +8,7 @@ import logging
 from repowiki.llm.base_provider import BaseLLMProvider
 from repowiki.llm.openai_provider import OpenAIProvider
 from repowiki.llm.qwen_provider import QwenProvider
+from repowiki.llm.glm_provider import GLMProvider
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +33,7 @@ class LLMProviderFactory:
         创建 Provider 实例
         
         Args:
-            provider_type: Provider 类型 ('openai' 或 'qwen')
+            provider_type: Provider 类型 ('openai', 'qwen' 或 'glm')
             api_key: API 密钥
             api_base: API 基础地址
             model: 模型名称
@@ -65,6 +66,13 @@ class LLMProviderFactory:
             )
         elif provider_type == 'qwen':
             provider = QwenProvider(
+                api_key=api_key,
+                api_base=api_base,
+                model=model,
+                embedding_model=embedding_model
+            )
+        elif provider_type == 'glm':
+            provider = GLMProvider(
                 api_key=api_key,
                 api_base=api_base,
                 model=model,

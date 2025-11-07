@@ -20,10 +20,16 @@ class Settings(BaseSettings):
     openai_embedding_model: str = "text-embedding-3-small"
     
     # LLM Service - Qwen
-    qwen_api_key: str = ""
+    qwen_api_key: str = "sk-82d016a8f808468894626e0ec54a0d2a"
     qwen_api_base: str = ""
     qwen_model: str = ""
     qwen_embedding_model: str = ""
+    
+    # LLM Service - GLM
+    glm_api_key: str = "84ce0a29f28aac17680ac6a72afec6d5.9TvbVrxkTynpnhY5"
+    glm_api_base: str = "https://open.bigmodel.cn/api/paas/v4"
+    glm_model: str = "glm-4-flash"
+    glm_embedding_model: str = "embedding-2"
     
     # Vector Store
     vector_store_type: str = "simple"
